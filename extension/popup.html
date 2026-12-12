@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inference Mirror</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+</head>
+<body>
+    <main class="sheet">
+        <header class="masthead">
+            <div class="title-row">
+                <h1>The Inference Mirror</h1>
+                <button type="button" class="switch" id="power" role="switch" aria-checked="true" aria-label="Track my browsing">
+                    <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                    <span class="switch-text" id="powerText">On</span>
+                </button>
+            </div>
+            <p class="lede">This extension acts like an invasive tracker. It measures how you use Chrome, then shows what an AI could guess about you from that alone.</p>
+            <p class="off-note" id="offNote" hidden>Off. Nothing new is being measured. The report below uses what was measured before.</p>
+        </header>
+
+        <section class="report" aria-labelledby="reportTitle">
+            <header class="report-head">
+                <h2 id="reportTitle">What the tracker learned</h2>
+                <p class="report-meta" id="reportMeta"></p>
+            </header>
+            <p class="status" id="status" role="status"></p>
+            <div id="reportBody" aria-live="polite"></div>
+        </section>
+
+        <footer class="colophon">
+            <p>Measured from the last 7 days in Chrome on this computer. Only totals are kept: never which keys you pressed, nothing from password boxes, and no page content. The guesses come from Gemini Nano on this computer. Nothing is sent anywhere.</p>
+            <p><button type="button" class="link" id="clearButton">Delete collected data</button></p>
+            <p><button type="button" class="link small" id="dataToggle" aria-expanded="false" aria-controls="dataSection">Show collected data</button></p>
+            <section class="collected" id="dataSection" hidden aria-label="Collected data">
+                <p class="collected-intro">Everything the tracker measured in the last 7 days. Each summary is what Gemini Nano is given; metrics not measured yet are left out.</p>
+                <ol class="metrics" id="metrics"></ol>
+            </section>
+        </footer>
+    </main>
+</body>
+</html>
